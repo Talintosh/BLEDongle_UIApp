@@ -1,6 +1,8 @@
 #ifndef MAINWINDOW_H
 #define MAINWINDOW_H
 
+#include "coreclient.h"
+
 #include <QMainWindow>
 
 class QAction;
@@ -30,8 +32,18 @@ private:
     void applyTheme();
     void showAbout();
     void setLanguage(const QString &localeCode);
+    void refreshFromCore();
+    void applyStatus();
+    QString displayOrDash(const QString &value) const;
+    QString usbHciText() const;
+    QString appearsAsText() const;
+    QString hostStackText() const;
+    QString bleRoleText() const;
+    QString classicRoleText() const;
+    QString coreStatusText() const;
 
     Ui::MainWindow *ui;
+    CoreStatus m_status;
     QMenu *m_fileMenu = nullptr;
     QAction *m_quitAction = nullptr;
     QMenu *m_languageMenu = nullptr;

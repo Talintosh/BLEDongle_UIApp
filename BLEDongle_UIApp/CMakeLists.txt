@@ -15,9 +15,17 @@ qt_add_executable(BLEDongle_UIApp
     brand.h
     identitymark.cpp
     identitymark.h
-    i18n.cpp
-    i18n.h
+    coreclient.cpp
+    coreclient.h
+    ${CMAKE_CURRENT_SOURCE_DIR}/../shared/i18n.cpp
+    ${CMAKE_CURRENT_SOURCE_DIR}/../shared/i18n.h
 )
+
+if (TARGET BLEDongle_ConsoleApp)
+    add_dependencies(BLEDongle_UIApp BLEDongle_ConsoleApp)
+    target_compile_definitions(BLEDongle_UIApp PRIVATE
+        "BLEDONGLE_CONSOLE_EXECUTABLE=\"$<TARGET_FILE:BLEDongle_ConsoleApp>\"")
+endif()
 
 qt_add_translations(
     TARGETS BLEDongle_UIApp
@@ -35,7 +43,10 @@ qt_add_translations(
         BLEDongle_UIApp_ko.ts
 )
 
-target_include_directories(BLEDongle_UIApp PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+target_include_directories(BLEDongle_UIApp PRIVATE
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/../shared
+)
 
 target_link_libraries(BLEDongle_UIApp
     PRIVATE

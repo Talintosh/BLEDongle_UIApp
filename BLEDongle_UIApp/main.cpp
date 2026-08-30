@@ -2,7 +2,6 @@
 #include "i18n.h"
 
 #include <QApplication>
-#include <QSettings>
 
 int main(int argc, char *argv[])
 {
@@ -11,7 +10,8 @@ int main(int argc, char *argv[])
     QApplication::setApplicationVersion(QStringLiteral("0.1.0"));
     QApplication::setOrganizationName(QStringLiteral("Bluetooth Master"));
 
-    I18n::instance().apply(QSettings().value(QStringLiteral("locale")).toString());
+    I18n::instance().setCatalog(QStringLiteral("BLEDongle_UIApp"));
+    I18n::instance().apply(I18n::savedLanguage());
 
     MainWindow w;
     w.show();

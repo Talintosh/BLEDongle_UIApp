@@ -4,14 +4,13 @@
     <context>
         <name>MainWindow</name>
         <message>
-            <location filename="mainwindow.ui" line="+20" />
-            <location line="+30" />
-            <location filename="mainwindow.cpp" line="+94" />
+            <location filename="mainwindow.cpp" line="+95" />
             <source>Bluetooth Master</source>
             <translation>Bluetooth Master</translation>
         </message>
         <message>
-            <location line="+20" />
+            <location filename="mainwindow.ui" line="+70" />
+            <location filename="mainwindow.cpp" line="+73" />
             <source>USB HCI: not detected</source>
             <translation>USB HCI: 未検出</translation>
         </message>
@@ -26,14 +25,11 @@
             <translation>アダプター</translation>
         </message>
         <message>
-            <location line="+7" />
-            <location line="+17" />
-            <location line="+193" />
             <source>—</source>
-            <translation>—</translation>
+            <translation type="vanished">—</translation>
         </message>
         <message>
-            <location line="-200" />
+            <location line="+17" />
             <source>Address</source>
             <translation>アドレス</translation>
         </message>
@@ -44,6 +40,7 @@
         </message>
         <message>
             <location line="+7" />
+            <location filename="mainwindow.cpp" line="+6" />
             <source>One dual-mode controller (LE + BR/EDR)</source>
             <translation>デュアルモードコントローラー 1 台（LE + BR/EDR）</translation>
         </message>
@@ -54,6 +51,7 @@
         </message>
         <message>
             <location line="+7" />
+            <location filename="mainwindow.cpp" line="+8" />
             <source>BlueZ / PipeWire (this PC)</source>
             <translation>BlueZ / PipeWire（この PC）</translation>
         </message>
@@ -75,18 +73,18 @@
             <translation>チップ</translation>
         </message>
         <message>
-            <location line="-96" />
             <source>nRF54LM20A</source>
-            <translation>nRF54LM20A</translation>
+            <translation type="vanished">nRF54LM20A</translation>
         </message>
         <message>
-            <location line="+7" />
+            <location line="-89" />
             <location line="+103" />
             <source>Role</source>
             <translation>役割</translation>
         </message>
         <message>
             <location line="-93" />
+            <location filename="mainwindow.cpp" line="+8" />
             <source>BLE controller</source>
             <translation>BLE コントローラー</translation>
         </message>
@@ -108,6 +106,7 @@
         </message>
         <message>
             <location line="+46" />
+            <location filename="mainwindow.cpp" line="+8" />
             <source>BR/EDR controller</source>
             <translation>BR/EDR コントローラー</translation>
         </message>
@@ -122,7 +121,7 @@
             <translation>USB HCI 機能は 1 つ、ホストアダプターは 1 つです。BlueZ から見えるのはデュアルモードです。BLE と Classic は、その機能の背後にある別チップです。</translation>
         </message>
         <message>
-            <location filename="mainwindow.cpp" line="+1" />
+            <location filename="mainwindow.cpp" line="-102" />
             <source>&amp;File</source>
             <translation>ファイル(&amp;F)</translation>
         </message>
@@ -152,19 +151,44 @@
             <translation>Bluetooth Master について(&amp;A)</translation>
         </message>
         <message>
+            <location line="+60" />
+            <source>USB HCI: core program not found</source>
+            <translation>USB HCI: コアプログラムが見つかりません</translation>
+        </message>
+        <message>
+            <location line="+2" />
+            <source>USB HCI: core program failed</source>
+            <translation>USB HCI: コアプログラムが失敗しました</translation>
+        </message>
+        <message>
+            <location line="+3" />
+            <source>USB HCI: present</source>
+            <translation>USB HCI: 検出</translation>
+        </message>
+        <message>
+            <location line="+41" />
+            <source>Core program not found. Build BLEDongle_ConsoleApp or add it to PATH.</source>
+            <translation>コアプログラムが見つかりません。BLEDongle_ConsoleApp をビルドするか PATH に追加してください。</translation>
+        </message>
+        <message>
+            <location line="+2" />
+            <source>Core program failed.</source>
+            <translation>コアプログラムが失敗しました。</translation>
+        </message>
+        <message>
             <location line="+2" />
             <source>Host stack is on this PC. The dongle presents one dual-mode controller.</source>
             <translation>ホストスタックはこの PC 上で動作します。ドングルはデュアルモードコントローラー 1 台として現れます。</translation>
         </message>
         <message>
-            <location line="+20" />
+            <location line="-89" />
             <source>About Bluetooth Master</source>
             <translation>Bluetooth Master について</translation>
         </message>
         <message>
             <location line="+1" />
-            <source>&lt;p&gt;&lt;b&gt;Bluetooth Master&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Configuration for a dual-radio USB dongle.&lt;/p&gt;&lt;p&gt;The host sees one USB HCI function and one dual-mode adapter. BLE and Classic are separate chips behind that function. Pairing, GATT, and audio profiles run on the host (BlueZ / PipeWire).&lt;/p&gt;</source>
-            <translation>&lt;p&gt;&lt;b&gt;Bluetooth Master&lt;/b&gt;&lt;/p&gt;&lt;p&gt;2 つのラジオを持つ USB ドングルの設定です。&lt;/p&gt;&lt;p&gt;ホストから見えるのは USB HCI 機能 1 つとデュアルモードアダプター 1 つです。BLE と Classic は、その機能の背後にある別チップです。ペアリング、GATT、オーディオプロファイルはホスト（BlueZ / PipeWire）で動作します。&lt;/p&gt;</translation>
+            <source>&lt;p&gt;&lt;b&gt;Bluetooth Master&lt;/b&gt;&lt;/p&gt;&lt;p&gt;Configuration for a dual-radio USB dongle.&lt;/p&gt;&lt;p&gt;The host sees one USB HCI function and one dual-mode adapter. BLE and Classic are separate chips behind that function. Pairing, GATT, and audio profiles run on the host (BlueZ / PipeWire).&lt;/p&gt;&lt;p&gt;This window is the UI. Core functions run in the console program.&lt;/p&gt;</source>
+            <translation>&lt;p&gt;&lt;b&gt;Bluetooth Master&lt;/b&gt;&lt;/p&gt;&lt;p&gt;2 つのラジオを持つ USB ドングルの設定です。&lt;/p&gt;&lt;p&gt;ホストから見えるのは USB HCI 機能 1 つとデュアルモードアダプター 1 つです。BLE と Classic は、その機能の背後にある別チップです。ペアリング、GATT、オーディオプロファイルはホスト（BlueZ / PipeWire）で動作します。&lt;/p&gt;&lt;p&gt;このウィンドウは UI です。中核機能はコンソールプログラムで動作します。&lt;/p&gt;</translation>
         </message>
     </context>
 </TS>

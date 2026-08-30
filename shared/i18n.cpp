@@ -5,13 +5,23 @@
 #include <QLocale>
 #include <QSettings>
 
+namespace {
+
+const char *const kSystemCode = "system";
+const char *const kSettingsKey = "locale";
+
+QString normalise(const QString &localeCode)
+{
+    return localeCode == QLatin1String(kSystemCode) ? QString() : localeCode;
+}
+
+}
+
 I18n &I18n::instance()
 {
     static I18n i18n;
     return i18n;
 }
-
-I18n::I18n() = default;
 
 QVector<LanguageOption> I18n::languages()
 {
@@ -30,15 +40,44 @@ QVector<LanguageOption> I18n::languages()
     };
 }
 
+bool I18n::isSupported(const QString &localeCode)
+{
+    if (normalise(localeCode).isEmpty()) {
+        return true;
+    }
+    for (const LanguageOption &language : languages()) {
+        if (language.code == localeCode) {
+            return true;
+        }
+    }
+    return false;
+}
+
+QString I18n::savedLanguage()
+{
+    return QSettings().value(QLatin1String(kSettingsKey)).toString();
+}
+
+void I18n::saveLanguage(const QString &localeCode)
+{
+    QSettings().setValue(QLatin1String(kSettingsKey), normalise(localeCode));
+}
+
+void I18n::setCatalog(const QString &catalog)
+{
+    m_catalog = catalog;
+}
+
 void I18n::apply(const QString &localeCode)
 {
     QCoreApplication::removeTranslator(&m_app);
     QCoreApplication::removeTranslator(&m_qt);
 
-    const QLocale locale = localeCode.isEmpty() ? QLocale::system() : QLocale(localeCode);
+    m_code = normalise(localeCode);
+    const QLocale locale = m_code.isEmpty() ? QLocale::system() : QLocale(m_code);
 
-    if (m_app.load(locale, QStringLiteral("BLEDongle_UIApp"), QStringLiteral("_"),
-                   QStringLiteral(":/i18n"))) {
+    if (!m_catalog.isEmpty()
+        && m_app.load(locale, m_catalog, QStringLiteral("_"), QStringLiteral(":/i18n"))) {
         QCoreApplication::installTranslator(&m_app);
     }
 
@@ -46,12 +85,9 @@ void I18n::apply(const QString &localeCode)
     if (m_qt.load(locale, QStringLiteral("qtbase"), QStringLiteral("_"), qtDir)) {
         QCoreApplication::installTranslator(&m_qt);
     }
-
-    m_code = localeCode;
-    QSettings().setValue(QStringLiteral("locale"), localeCode);
 }
 
-QString I18n::currentCode() const
+QString I18n::currentLanguage() const
 {
     return m_code;
 }
